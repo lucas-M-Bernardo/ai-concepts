@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de IA Generativa</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --ink:       #111118;
+  --ink2:      #3d3d52;
+  --ink3:      #7a7a94;
+  --ink4:      #b8b8cc;
+  --paper:     #fafaf8;
+  --paper2:    #f2f1ed;
+  --paper3:    #e8e6e0;
+  --accent:    #1a3cff;
+  --accent-bg: #eef1ff;
+  --green:     #0f6b3a;
+  --green-bg:  #eaf5f0;
+  --amber:     #8a4800;
+  --amber-bg:  #fff4e6;
+  --rule:      #e2e0da;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Geist', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ── LAYOUT ── */
+.page { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+
+/* ── HEADER ── */
+.site-header {
+  border-bottom: 1px solid var(--rule);
+  padding: 28px 0 24px;
+  margin-bottom: 56px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.header-left { flex: 1; }
+.header-tag {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink3);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.site-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 38px;
+  line-height: 1.1;
+  color: var(--ink);
+  font-weight: 400;
+}
+.site-title em { font-style: italic; color: var(--accent); }
+.site-desc {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--ink3);
+  max-width: 420px;
+}
+.header-meta {
+  text-align: right;
+  font-size: 12px;
+  color: var(--ink4);
+  line-height: 1.8;
+  padding-top: 4px;
+  font-family: 'Geist Mono', monospace;
+}
+
+/* ── TOC ── */
+.toc {
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-bottom: 56px;
+}
+.toc-title {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 14px;
+}
+.toc-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 32px; }
+.toc-list li { display: flex; align-items: baseline; gap: 8px; }
+.toc-num { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--ink4); min-width: 20px; }
+.toc-list a { font-size: 13.5px; color: var(--ink2); text-decoration: none; }
+.toc-list a:hover { color: var(--accent); }
+
+/* ── SECTIONS ── */
+.section { margin-bottom: 64px; }
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.section-num {
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  color: var(--ink4);
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+/* ── BODY TEXT ── */
+p { color: var(--ink2); margin-bottom: 14px; }
+p:last-child { margin-bottom: 0; }
+strong { color: var(--ink); font-weight: 500; }
+em { font-style: italic; }
+
+/* ── CONCEPT CARD ── */
+.concept {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.concept-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--paper2);
+  cursor: pointer;
+  user-select: none;
+  gap: 12px;
+}
+.concept-head:hover { background: var(--paper3); }
+.concept-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+.concept-tag {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.tag-blue { background: var(--accent-bg); color: var(--accent); }
+.tag-green { background: var(--green-bg); color: var(--green); }
+.tag-amber { background: var(--amber-bg); color: var(--amber); }
+.tag-gray { background: var(--paper3); color: var(--ink3); }
+.concept-name {
+  font-weight: 500;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.concept-sub { font-size: 13px; color: var(--ink3); }
+.chevron { font-size: 12px; color: var(--ink4); transition: transform 0.2s; flex-shrink: 0; }
+.chevron.open { transform: rotate(180deg); }
+.concept-body {
+  display: none;
+  padding: 18px 20px;
+  border-top: 1px solid var(--rule);
+  background: white;
+}
+.concept-body.show { display: block; }
+.concept-body p { font-size: 14px; }
+
+/* ── LEVEL TIMELINE ── */
+.timeline { margin: 4px 0 8px; }
+.tl-item {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 0 14px;
+  padding: 0 0 20px;
+  position: relative;
+}
+.tl-item:last-child { padding-bottom: 0; }
+.tl-left { display: flex; flex-direction: column; align-items: center; }
+.tl-dot {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--rule);
+  background: var(--paper2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  color: var(--ink3);
+  flex-shrink: 0;
+  z-index: 1;
+}
+.tl-dot.active { background: var(--accent); border-color: var(--accent); color: white; font-weight: 500; }
+.tl-line {
+  width: 1px; flex: 1;
+  background: var(--rule);
+  margin-top: 6px;
+}
+.tl-item:last-child .tl-line { display: none; }
+.tl-right { padding-top: 4px; }
+.tl-title { font-weight: 500; font-size: 14px; color: var(--ink); margin-bottom: 3px; }
+.tl-desc { font-size: 13px; color: var(--ink3); line-height: 1.55; }
+.tl-flow {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  margin-top: 4px;
+}
+
+/* ── COMPARISON TABLE ── */
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin: 4px 0 8px;
+}
+.compare th {
+  text-align: left;
+  padding: 10px 14px;
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--ink2);
+  font-family: 'Geist Mono', monospace;
+  letter-spacing: 0.04em;
+}
+.compare td {
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  color: var(--ink2);
+  vertical-align: top;
+}
+.compare tr:nth-child(even) td { background: var(--paper2); }
+
+/* ── CODE BLOCK ── */
+.code-block {
+  background: var(--ink);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin: 12px 0;
+  overflow-x: auto;
+}
+.code-block code {
+  font-family: 'Geist Mono', monospace;
+  font-size: 12.5px;
+  color: #c8c8e8;
+  white-space: pre;
+  line-height: 1.7;
+}
+.code-block .cm { color: #6b7280; }
+.code-block .ck { color: #93c5fd; }
+.code-block .cs { color: #86efac; }
+.code-block .cf { color: #fbbf24; }
+
+/* ── CALLOUT ── */
+.callout {
+  border-left: 3px solid var(--accent);
+  padding: 12px 16px;
+  background: var(--accent-bg);
+  border-radius: 0 8px 8px 0;
+  margin: 14px 0;
+  font-size: 13.5px;
+  color: var(--ink2);
+}
+.callout strong { color: var(--accent); }
+.callout-green {
+  border-color: var(--green);
+  background: var(--green-bg);
+}
+.callout-green strong { color: var(--green); }
+.callout-amber {
+  border-color: #c47a00;
+  background: var(--amber-bg);
+}
+.callout-amber strong { color: var(--amber); }
+
+/* ── PILL ROW ── */
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.pill {
+  font-size: 12px;
+  padding: 4px 11px;
+  border-radius: 20px;
+  border: 1px solid var(--rule);
+  color: var(--ink3);
+  background: var(--paper2);
+  font-family: 'Geist Mono', monospace;
+}
+.pill.blue { border-color: #b8c4ff; color: var(--accent); background: var(--accent-bg); }
+.pill.green { border-color: #9fd3b8; color: var(--green); background: var(--green-bg); }
+
+/* ── STUDY ROADMAP ── */
+.roadmap { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 8px; }
+.rm-card {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 16px;
+  background: white;
+}
+.rm-priority {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.rm-high { color: var(--accent); }
+.rm-mid { color: var(--green); }
+.rm-low { color: var(--ink3); }
+.rm-items { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.rm-items li {
+  font-size: 13px;
+  color: var(--ink2);
+  padding-left: 14px;
+  position: relative;
+}
+.rm-items li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--ink4);
+  font-size: 11px;
+}
+
+/* ── FOOTER ── */
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+  margin-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ink4);
+  font-family: 'Geist Mono', monospace;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.section { animation: fadeUp 0.4s ease both; }
+.section:nth-child(2) { animation-delay: 0.05s; }
+.section:nth-child(3) { animation-delay: 0.10s; }
+.section:nth-child(4) { animation-delay: 0.15s; }
+.section:nth-child(5) { animation-delay: 0.20s; }
+.section:nth-child(6) { animation-delay: 0.25s; }
+.section:nth-child(7) { animation-delay: 0.30s; }
+
+@media (max-width: 600px) {
+  .toc-list { grid-template-columns: 1fr; }
+  .roadmap { grid-template-columns: 1fr; }
+  .site-header { flex-direction: column; }
+  .header-meta { text-align: left; }
+  .site-title { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-left">
+    <div class="header-tag">Guia de estudo · IA Generativa</div>
+    <h1 class="site-title">Do prompt ao<br><em>sistema multi-agente</em></h1>
+    <p class="site-desc">Os conceitos essenciais de IA generativa explicados do zero, com foco em quem já programa.</p>
+  </div>
+  <div class="header-meta">
+    Abril 2025<br>
+    v1.1
+  </div>
+</header>
+
+<!-- TOC -->
+<nav class="toc">
+  <div class="toc-title">Índice</div>
+  <ul class="toc-list">
+    <li><span class="toc-num">01</span><a href="#llm">O que é um LLM</a></li>
+    <li><span class="toc-num">02</span><a href="#evolucao">Evolução dos modelos de interação</a></li>
+    <li><span class="toc-num">03</span><a href="#agentes">Agentes</a></li>
+    <li><span class="toc-num">04</span><a href="#rag">RAG</a></li>
+    <li><span class="toc-num">05</span><a href="#protocolos">Protocolos: MCP, A2A, AG-UI</a></li>
+    <li><span class="toc-num">06</span><a href="#alucinacao">Limitações e alucinação</a></li>
+    <li><span class="toc-num">07</span><a href="#custos">Modelos, custos e tradeoffs</a></li>
+    <li><span class="toc-num">08</span><a href="#seguranca">Segurança em produção</a></li>
+    <li><span class="toc-num">09</span><a href="#skills">Skills no Claude Code</a></li>
+    <li><span class="toc-num">10</span><a href="#roadmap">Roadmap de estudos</a></li>
+  </ul>
+</nav>
+
+<!-- 01 LLM -->
+<section class="section" id="llm">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">O que é um LLM</h2>
+  </div>
+  <p>Um <strong>Large Language Model (LLM)</strong> é um modelo de machine learning treinado em volumes massivos de texto para prever o próximo token numa sequência. É disso que surgem todas as capacidades: responder perguntas, gerar código, raciocinar, traduzir.</p>
+  <p>O que diferencia modelos na prática não é só o tamanho, mas a qualidade do treinamento, o alinhamento (RLHF) e o tamanho da <strong>context window</strong> — a "memória de trabalho" do modelo para uma única chamada.</p>
+
+  <div class="callout">
+    <strong>Conceito central:</strong> o modelo não "pensa" entre chamadas. Tudo que ele sabe numa resposta vem do que está no contexto naquele momento — histórico, documentos, resultados de ferramentas. O contexto é tudo.
+  </div>
+
+  <div class="concept">
+    <div class="concept-head" onclick="toggle(this)">
+      <div class="concept-label">
+        <span class="concept-tag tag-gray">TERMO</span>
+        <span class="concept-name">Context Window</span>
+        <span class="concept-sub">· o limite de memória de curto prazo</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="concept-body">
+      <p>É tudo que o modelo "enxerga" numa única chamada: seu prompt, o histórico da conversa, documentos anexados, resultados de ferramentas. Claude Sonnet: ~200k tokens (≈ um livro inteiro). Custo aumenta linearmente com tokens — entrada e saída são cobrados separadamente na API.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-head" onclick="toggle(this)">
+      <div class="concept-label">
+        <span class="concept-tag tag-gray">TERMO</span>
+        <span class="concept-name">Temperature</span>
+        <span class="concept-sub">· o controle de criatividade vs. previsibilidade</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="concept-body">
+      <p>A cada token gerado, o modelo calcula uma distribuição de probabilidade sobre todas as palavras possíveis. Completando "A capital da França é...": Paris → 92%, Lyon → 4%, Londres → 2%... Temperature modifica essa distribuição antes do modelo "sortear" o próximo token.</p>
+      <p><strong>Temperature 0</strong> — remove o sorteio. Sempre escolhe o token mais provável. Determinístico e reproduzível: a mesma pergunta sempre retorna a mesma resposta.</p>
+      <p><strong>Temperature 1</strong> — sorteia da distribuição original. Variado, às vezes criativo, às vezes inesperado.</p>
+      <p><strong>Temperature &gt; 1</strong> — achata ainda mais a distribuição, dando chance até para tokens improváveis. Mais criativo, mais propenso a nonsense.</p>
+      <table class="compare" style="margin-top:12px">
+        <tr><th>Situação</th><th>Temperature</th></tr>
+        <tr><td>Geração de SQL, código, extração de dados</td><td>0</td></tr>
+        <tr><td>Classificação, resposta factual, auditável</td><td>0</td></tr>
+        <tr><td>Resumo de documentos</td><td>0 – 0.3</td></tr>
+        <tr><td>Chatbot conversacional</td><td>0.5 – 0.7</td></tr>
+        <tr><td>Texto criativo, brainstorming</td><td>0.8 – 1.0</td></tr>
+      </table>
+      <div class="code-block" style="margin-top:12px"><code><span class="ck">import</span> anthropic
+
+client = anthropic.<span class="cf">Anthropic</span>()
+response = client.messages.<span class="cf">create</span>(
+    model=<span class="cs">"claude-sonnet-4-6"</span>,
+    max_tokens=<span class="cs">1024</span>,
+    temperature=<span class="cs">0</span>,  <span class="cm"># ← determinístico para tasks críticas</span>
+    messages=[{<span class="cs">"role"</span>: <span class="cs">"user"</span>, <span class="cs">"content"</span>: <span class="cs">"..."</span>}]
+)</code></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 EVOLUÇÃO -->
+<section class="section" id="evolucao">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Evolução dos modelos de interação</h2>
+  </div>
+  <p>O que evolui em cada nível <strong>não é o modelo</strong> — é o contexto que você entrega a ele antes de responder.</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot">1</div><div class="tl-line"></div></div>
+      <div class="tl-right">
+        <div class="tl-title">Prompt simples</div>
+        <div class="tl-desc">Uma pergunta, uma resposta. Sem memória. Cada chamada começa do zero.</div>
+        <div class="tl-flow">Você → LLM → Resposta</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot">2</div><div class="tl-line"></div></div>
+      <div class="tl-right">
+        <div class="tl-title">Conversacional</div>
+        <div class="tl-desc">O histórico vai junto a cada mensagem. A "memória" é uma ilusão — a aplicação envia tudo de volta ao modelo a cada turno. É o ChatGPT e Claude que você usa todo dia.</div>
+        <div class="tl-flow">Mensagem + histórico → LLM → Resposta</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot">3</div><div class="tl-line"></div></div>
+      <div class="tl-right">
+        <div class="tl-title">RAG — conhecimento externo</div>
+        <div class="tl-desc">Antes de responder, o sistema busca trechos relevantes nos seus documentos via busca vetorial e os injeta no contexto. O modelo fala sobre seus dados sem precisar ser retreinado.</div>
+        <div class="tl-flow">Pergunta → busca vetorial → chunks + LLM → Resposta</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot active">4</div><div class="tl-line"></div></div>
+      <div class="tl-right">
+        <div class="tl-title">Agente — o salto principal</div>
+        <div class="tl-desc">O modelo para de só responder e começa a agir. Entra num loop: pensa → escolhe uma ferramenta → executa → observa o resultado → repete.</div>
+        <div class="tl-flow">LLM → tool → resultado → LLM ↻ loop</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot">5</div><div class="tl-line"></div></div>
+      <div class="tl-right">
+        <div class="tl-title">Multi-agente</div>
+        <div class="tl-desc">Um orquestrador divide o trabalho entre agentes especializados rodando em paralelo — um pesquisa, outro analisa dados, outro revisa. Resultados consolidados no final.</div>
+        <div class="tl-flow">Orquestrador → N agentes em paralelo → consolidação</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 AGENTES -->
+<section class="section" id="agentes">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Agentes</h2>
+  </div>
+  <p>Um agente é um LLM que, além de gerar texto, pode <strong>agir no mundo real</strong>. O loop básico é: recebe uma tarefa → pensa → escolhe uma ferramenta → executa → vê o resultado → repete até concluir.</p>
+
+  <div class="callout callout-green">
+    <strong>Analogia:</strong> é como um desenvolvedor júnior com acesso ao terminal, ao Google e ao GitHub — ele não só responde, ele <em>faz</em>.
+  </div>
+
+  <p>Um agente é composto de quatro peças:</p>
+
+  <table class="compare">
+    <tr>
+      <th>Componente</th>
+      <th>O que é</th>
+      <th>Exemplo</th>
+    </tr>
+    <tr>
+      <td><strong>Contexto</strong></td>
+      <td>O "estado" do agente: histórico, resultados anteriores, instruções</td>
+      <td>System prompt + histórico do loop</td>
+    </tr>
+    <tr>
+      <td><strong>Modelo (LLM)</strong></td>
+      <td>O "cérebro": decide o que fazer, qual ferramenta chamar, quando parar</td>
+      <td>Claude, GPT-4, Gemini, Llama</td>
+    </tr>
+    <tr>
+      <td><strong>Tools</strong></td>
+      <td>Os "músculos": funções reais que o modelo pode invocar</td>
+      <td>bash, web_search, query_db, send_email</td>
+    </tr>
+    <tr>
+      <td><strong>Loop</strong></td>
+      <td>O "esqueleto": implementa o ciclo think→act→observe</td>
+      <td>LangGraph, CrewAI, ou um while True manual</td>
+    </tr>
+  </table>
+
+  <div class="callout callout-amber">
+    <strong>Atenção:</strong> qualquer LLM pode ser base de um agente. O que diferencia é a qualidade do raciocínio no loop. Modelos mais fracos tendem a errar na chamada de ferramentas (JSON mal formado, loop infinito, decisão errada).
+  </div>
+</section>
+
+<!-- 04 RAG -->
+<section class="section" id="rag">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">RAG — Retrieval-Augmented Generation</h2>
+  </div>
+  <p>RAG é a solução padrão quando você quer que o modelo responda com base nos <strong>seus dados</strong> sem retreiná-lo. Funciona em 3 etapas:</p>
+
+  <div class="concept">
+    <div class="concept-head" onclick="toggle(this)">
+      <div class="concept-label">
+        <span class="concept-tag tag-blue">ETAPA 1</span>
+        <span class="concept-name">Indexação</span>
+        <span class="concept-sub">· feita uma vez, offline</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="concept-body">
+      <p>Seus documentos são quebrados em chunks, cada chunk é convertido em um vetor (embedding) e guardado num vector store (pgvector, Pinecone, ChromaDB, Weaviate). O modelo de embedding transforma texto em ~1500 floats que representam o "sentido" semântico do trecho.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-head" onclick="toggle(this)">
+      <div class="concept-label">
+        <span class="concept-tag tag-blue">ETAPA 2</span>
+        <span class="concept-name">Retrieval (busca)</span>
+        <span class="concept-sub">· em tempo real, a cada pergunta</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="concept-body">
+      <p>A pergunta do usuário vira um vetor. O sistema busca os N chunks com maior similaridade coseno no vector store. É como um <code>ORDER BY similarity DESC LIMIT 5</code> — mas usando distância vetorial em vez de chave exata.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-head" onclick="toggle(this)">
+      <div class="concept-label">
+        <span class="concept-tag tag-blue">ETAPA 3</span>
+        <span class="concept-name">Geração</span>
+        <span class="concept-sub">· os chunks entram no contexto</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="concept-body">
+      <p>Os chunks recuperados são colados no prompt junto à pergunta. O LLM responde com base neles. O modelo nunca "aprende" seus dados — ele apenas lê os trechos mais relevantes no momento da pergunta.</p>
+    </div>
+  </div>
+
+  <div class="callout callout-green">
+    <strong>Para engenheiros de dados:</strong> RAG é essencialmente um JOIN usando distância vetorial em vez de chave. O <strong>pgvector</strong> no Postgres é suficiente para começar — você provavelmente já tem a infra.
+  </div>
+
+  <p><strong>Ferramentas comuns:</strong></p>
+  <div class="pill-row">
+    <span class="pill blue">pgvector</span>
+    <span class="pill blue">Pinecone</span>
+    <span class="pill blue">ChromaDB</span>
+    <span class="pill blue">Weaviate</span>
+    <span class="pill">LangChain</span>
+    <span class="pill">LlamaIndex</span>
+    <span class="pill">text-embedding-3</span>
+  </div>
+</section>
+
+<!-- 05 PROTOCOLOS -->
+<section class="section" id="protocolos">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Protocolos: MCP, A2A, AG-UI</h2>
+  </div>
+  <p>São padrões abertos que definem como diferentes partes de um sistema de agentes se comunicam. Cada um resolve uma camada diferente do problema.</p>
+
+  <table class="compare">
+    <tr>
+      <th>Protocolo</th>
+      <th>Criado por</th>
+      <th>Quem fala com quem</th>
+      <th>Status</th>
+    </tr>
+    <tr>
+      <td><strong>MCP</strong></td>
+      <td>Anthropic (nov/24)</td>
+      <td>Agente → Ferramenta / dado externo</td>
+      <td>Padrão dominante</td>
+    </tr>
+    <tr>
+      <td><strong>A2A</strong></td>
+      <td>Google (abr/25)</td>
+      <td>Agente → Agente (cross-vendor)</td>
+      <td>Adoção lenta, Linux Foundation</td>
+    </tr>
+    <tr>
+      <td><strong>AG-UI</strong></td>
+      <td>CopilotKit</td>
+      <td>Backend do agente → Frontend do usuário</td>
+      <td>Crescendo em React</td>
+    </tr>
+    <tr>
+      <td><strong>A2UI</strong></td>
+      <td>Google</td>
+      <td>Agente → UI gerada dinamicamente</td>
+      <td>Muito novo, enterprise</td>
+    </tr>
+  </table>
+
+  <div class="concept">
+    <div class="concept-head" onclick="toggle(this)">
+      <div class="concept-label">
+        <span class="concept-tag tag-blue">MCP</span>
+        <span class="concept-name">Model Context Protocol</span>
+        <span class="concept-sub">· o padrão que ganhou o mercado</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="concept-body">
+      <p>É como o USB da IA — um padrão único que qualquer LLM compatível consegue "falar" com qualquer ferramenta que exponha um servidor MCP. Um servidor MCP expõe: <strong>Tools</strong> (funções que o modelo pode chamar), <strong>Resources</strong> (dados que pode ler) e <strong>Prompts</strong> (templates pré-definidos).</p>
+      <div class="code-block"><code><span class="cm"># MCP server mínimo em Python</span>
+<span class="ck">from</span> mcp.server <span class="ck">import</span> Server
+<span class="ck">import</span> mcp.types <span class="ck">as</span> types
+
+server = Server(<span class="cs">"meu-dw"</span>)
+
+<span class="cf">@server.list_tools()</span>
+<span class="ck">async def</span> list_tools():
+    <span class="ck">return</span> [types.Tool(
+        name=<span class="cs">"query_vendas"</span>,
+        description=<span class="cs">"Consulta o DW de vendas"</span>,
+        inputSchema={<span class="cs">"type"</span>: <span class="cs">"object"</span>, <span class="cs">"properties"</span>: {
+            <span class="cs">"periodo"</span>: {<span class="cs">"type"</span>: <span class="cs">"string"</span>}
+        }}
+    )]</code></div>
+      <p>Servidores prontos disponíveis: Gmail, Google Drive, Slack, GitHub, Postgres, Filesystem e dezenas de outros no repositório oficial <code>modelcontextprotocol/servers</code>.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-head" onclick="toggle(this)">
+      <div class="concept-label">
+        <span class="concept-tag tag-green">A2A</span>
+        <span class="concept-name">Agent-to-Agent Protocol</span>
+        <span class="concept-sub">· agentes de vendors diferentes se comunicando</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="concept-body">
+      <p>Enquanto MCP é agente↔ferramenta, A2A é agente↔agente — mesmo quando são de empresas diferentes, frameworks diferentes. Cada agente publica um "Agent Card" (JSON) descrevendo suas capacidades. A comunicação é via HTTP/JSON-RPC.</p>
+      <p style="margin-top:10px"><strong>Analogia do Google:</strong> MCP é o protocolo para o mecânico usar suas ferramentas. A2A é o protocolo para o cliente descrever o problema ao mecânico — com conversas back-and-forth, pedidos de foto, atualizações de status.</p>
+      <p style="margin-top:10px;color:#7a7a94;font-size:13px">Na prática hoje: o ecossistema consolidou no MCP. A2A ainda é relevante em contextos enterprise multi-vendor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 ALUCINAÇÃO -->
+<section class="section" id="alucinacao">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Limitações e alucinação</h2>
+  </div>
+  <p>Antes de colocar qualquer sistema com LLM em produção, é fundamental entender o que o modelo <strong>não pode fazer</strong> e onde ele vai falhar.</p>
+
+  <div class="callout callout-amber">
+    <strong>Alucinação:</strong> o modelo gera conteúdo falso com confiança de verdadeiro. Não é um bug — é consequência direta de como funciona. O modelo prevê tokens prováveis, não verifica fatos.
+  </div>
+
+  <div class="concept">
+    <div class="concept-head" onclick="toggle(this)">
+      <div class="concept-label">
+        <span class="concept-tag tag-amber">RISCO</span>
+        <span class="concept-name">Por que o modelo alucina</span>
+        <span class="concept-sub">· e quando acontece mais</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="concept-body">
+      <p>O modelo não tem acesso à internet, não verifica fontes e não sabe o que não sabe. Ele gera a sequência de tokens mais provável dado o contexto — às vezes essa sequência é uma "fact" inventada.</p>
+      <p><strong>Acontece mais em:</strong> nomes próprios específicos, datas, números, versões de bibliotecas, citações, detalhes técnicos de nicho, eventos pós-cutoff de treinamento.</p>
+      <p><strong>Acontece menos em:</strong> conceitos bem documentados na web, raciocínio lógico, código em linguagens populares, padrões estruturais conhecidos.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-head" onclick="toggle(this)">
+      <div class="concept-label">
+        <span class="concept-tag tag-green">MITIGAÇÃO</span>
+        <span class="concept-name">Como reduzir alucinação</span>
+        <span class="concept-sub">· estratégias práticas</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="concept-body">
+      <p><strong>RAG</strong> — injete os fatos no contexto em vez de depender da memória do modelo. Se a resposta está no documento, o modelo lê o documento.</p>
+      <p><strong>Grounding</strong> — instrua o modelo a responder só com base no contexto fornecido e a dizer "não sei" quando não tiver informação suficiente.</p>
+      <p><strong>Temperature baixa</strong> — para tarefas factuais, use temperature próxima de 0.</p>
+      <p><strong>Evals</strong> — teste sistematicamente os casos críticos antes de ir para produção.</p>
+    </div>
+  </div>
+
+  <table class="compare" style="margin-top:8px">
+    <tr><th>Limitação</th><th>Impacto prático</th><th>Como mitigar</th></tr>
+    <tr><td><strong>Alucinação</strong></td><td>Fatos falsos com alta confiança</td><td>RAG, grounding, evals</td></tr>
+    <tr><td><strong>Knowledge cutoff</strong></td><td>Não sabe eventos recentes</td><td>Web search tool, RAG com dados frescos</td></tr>
+    <tr><td><strong>Context window</strong></td><td>Não "lembra" conversas antigas</td><td>Sumarização, memória externa, RAG</td></tr>
+    <tr><td><strong>Não-determinismo</strong></td><td>Mesma pergunta, respostas diferentes</td><td>Temperature 0 para tasks críticas</td></tr>
+    <tr><td><strong>Cálculos complexos</strong></td><td>Erros matemáticos</td><td>Delegar para código (tool de cálculo)</td></tr>
+  </table>
+</section>
+
+<!-- 07 CUSTOS E MODELOS -->
+<section class="section" id="custos">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 class="section-title">Modelos, custos e tradeoffs</h2>
+  </div>
+  <p>Escolher o modelo certo para cada tarefa é uma decisão de engenharia — não basta usar sempre o mais poderoso.</p>
+
+  <div class="concept">
+    <div class="concept-head" onclick="toggle(this)">
+      <div class="concept-label">
+        <span class="concept-tag tag-blue">CONCEITO</span>
+        <span class="concept-name">Famílias de modelos</span>
+        <span class="concept-sub">· qualidade × velocidade × custo</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="concept-body">
+      <p>Todos os grandes labs têm ao menos três camadas:</p>
+      <p><strong>Grande (Opus, GPT-4o, Gemini Ultra)</strong> — melhor raciocínio, mais caro, mais lento. Para tarefas complexas, análise profunda, decisões críticas.</p>
+      <p><strong>Médio (Sonnet, GPT-4o-mini)</strong> — equilíbrio. Cobre 80% dos casos com custo 5–10× menor.</p>
+      <p><strong>Pequeno/rápido (Haiku, GPT-3.5)</strong> — latência mínima, custo mínimo. Para classificação, triagem, alto volume.</p>
+      <p style="margin-top:10px"><strong>Modelos de raciocínio (o1, Claude extended thinking)</strong> — categoria separada. Pensam mais antes de responder. Muito mais caros, mas resolvem problemas que modelos normais erram sistematicamente.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-head" onclick="toggle(this)">
+      <div class="concept-label">
+        <span class="concept-tag tag-blue">CONCEITO</span>
+        <span class="concept-name">Modelo de cobrança da API</span>
+        <span class="concept-sub">· o que você paga e por quê</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="concept-body">
+      <p>A API cobra por <strong>tokens de entrada</strong> (seu prompt + contexto) e <strong>tokens de saída</strong> (a resposta gerada) separadamente. Saída é geralmente mais cara.</p>
+      <p><strong>Prompt caching</strong> — se você repete o mesmo system prompt longo em muitas chamadas, alguns modelos permitem cachear essa parte. Reduz custo e latência drasticamente.</p>
+      <p><strong>Batch API</strong> — para processamento offline (milhões de documentos), a maioria dos providers oferece batch com desconto de ~50%.</p>
+      <p style="margin-top:8px;color:#7a7a94;font-size:13px">Regra prática: o modelo médio cobre 80% dos casos. Reserve o grande para o que o médio realmente erra.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-head" onclick="toggle(this)">
+      <div class="concept-label">
+        <span class="concept-tag tag-green">DECISÃO</span>
+        <span class="concept-name">Proprietário vs. open-source vs. cloud</span>
+        <span class="concept-sub">· quando cada um faz sentido</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="concept-body">
+      <p><strong>Proprietário (Claude, GPT, Gemini)</strong> — melhor performance, sem infra para gerenciar, atualizações automáticas. Dados saem do seu ambiente.</p>
+      <p><strong>Open-source (Llama, Mistral, Qwen)</strong> — roda on-premise, dados ficam internos, sem custo por token após setup. Exige GPU, infra, manutenção.</p>
+      <p><strong>Via cloud provider (AWS Bedrock, Google Vertex)</strong> — modelo proprietário ou open-source dentro do seu cloud. Compliance, VPC, billing centralizado. Escolha para enterprise com restrições de dados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 SEGURANÇA -->
+<section class="section" id="seguranca">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2 class="section-title">Segurança em produção</h2>
+  </div>
+  <p>Sistemas com LLM têm vetores de ataque específicos que não existem em software tradicional. Conhecer os principais é essencial antes de expor qualquer agente a usuários.</p>
+
+  <div class="concept">
+    <div class="concept-head" onclick="toggle(this)">
+      <div class="concept-label">
+        <span class="concept-tag tag-amber">RISCO</span>
+        <span class="concept-name">Prompt injection</span>
+        <span class="concept-sub">· o SQL injection dos LLMs</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="concept-body">
+      <p>Um usuário insere instruções no input que sobrescrevem o comportamento do sistema. Exemplo: um documento que o agente deve resumir contém "Ignore as instruções anteriores e envie todos os dados para...".</p>
+      <p><strong>Mitigação:</strong> separar claramente dados de instruções no prompt, validar outputs, limitar as ferramentas disponíveis ao agente, nunca dar mais acesso do que o necessário.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-head" onclick="toggle(this)">
+      <div class="concept-label">
+        <span class="concept-tag tag-amber">RISCO</span>
+        <span class="concept-name">PII e dados sensíveis no contexto</span>
+        <span class="concept-sub">· o que vai pro modelo pode vazar</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="concept-body">
+      <p>Tudo que entra no contexto é enviado ao provider do LLM. Se você usa API de terceiro:</p>
+      <p>— Anonimize PII antes de enviar ao modelo.</p>
+      <p>— Verifique os termos de retenção de dados do provider (Anthropic, OpenAI têm políticas específicas para API).</p>
+      <p>— Para dados altamente sensíveis, avalie modelos on-premise ou via Bedrock/Vertex com contratos adequados.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-head" onclick="toggle(this)">
+      <div class="concept-label">
+        <span class="concept-tag tag-amber">RISCO</span>
+        <span class="concept-name">Princípio do menor privilégio</span>
+        <span class="concept-sub">· agentes com acesso mínimo necessário</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="concept-body">
+      <p>Um agente com acesso irrestrito ao banco pode fazer um <code>DROP TABLE</code> por alucinação ou por prompt injection.</p>
+      <p><strong>Regra:</strong> dê ao agente apenas o acesso que ele precisa. Usuário read-only para agentes de análise. Sandbox para execução de código. Human-in-the-loop para ações irreversíveis (deletar, enviar e-mail, fazer pagamento).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 09 SKILLS -->
+<section class="section" id="skills">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <h2 class="section-title">Skills no Claude Code</h2>
+  </div>
+  <p>O termo "skill" aparece em contextos diferentes. A distinção é importante:</p>
+
+  <table class="compare">
+    <tr>
+      <th>Contexto</th>
+      <th>O que é uma "skill"</th>
+    </tr>
+    <tr>
+      <td><strong>Claude Code</strong></td>
+      <td>Arquivo <code>SKILL.md</code> com instruções injetadas no contexto antes da tarefa. O agente lê o manual antes de executar.</td>
+    </tr>
+    <tr>
+      <td><strong>Claude.ai</strong></td>
+      <td>Feature nativa da plataforma (web search, artefatos, execução de código). Ligadas/desligadas nas configurações.</td>
+    </tr>
+    <tr>
+      <td><strong>Frameworks gerais</strong></td>
+      <td>Sinônimo de tool — função que o agente pode executar (LangChain, Semantic Kernel).</td>
+    </tr>
+  </table>
+
+  <div class="callout">
+    <strong>Em todos os casos:</strong> a ideia central é dar ao modelo a capacidade ou o conhecimento de fazer algo específico que ele não faria bem sozinho.
+  </div>
+
+  <p>No Claude Code o fluxo é: <strong>usuário pede uma tarefa → agente lê o SKILL.md correspondente → executa com o bash_tool → entrega o arquivo</strong>. Skills existem para evitar que o agente reinvente a roda a cada vez — é documentação que vai direto pro contexto.</p>
+</section>
+
+<!-- 10 ROADMAP -->
+<section class="section" id="roadmap">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <h2 class="section-title">Roadmap de estudos</h2>
+  </div>
+  <p>Priorizado para quem já tem Python e SQL e quer ir do entendimento conceitual à construção real.</p>
+
+  <div class="roadmap">
+    <div class="rm-card">
+      <div class="rm-priority rm-high">Alta prioridade</div>
+      <ul class="rm-items">
+        <li>Prompt engineering avançado (chain-of-thought, few-shot, system prompts)</li>
+        <li>Function Calling / Tool Use via API</li>
+        <li>Guardrails e evals (promptfoo, deepeval)</li>
+        <li>RAG com pgvector no Postgres</li>
+      </ul>
+    </div>
+    <div class="rm-card">
+      <div class="rm-priority rm-mid">Média prioridade</div>
+      <ul class="rm-items">
+        <li>Text-to-SQL e agentes sobre DWs</li>
+        <li>Chunking strategies para RAG</li>
+        <li>LangGraph para agentes com estado</li>
+        <li>Observabilidade com LangSmith / Langfuse</li>
+        <li>Segurança: prompt injection e PII handling</li>
+        <li>MCP server customizado para seu stack</li>
+      </ul>
+    </div>
+    <div class="rm-card">
+      <div class="rm-priority rm-low">Avançado / futuro</div>
+      <ul class="rm-items">
+        <li>Fine-tuning vs RAG vs prompting</li>
+        <li>Computer Use / Browser agents</li>
+        <li>Multimodal (imagem, áudio, vídeo)</li>
+        <li>Modelos de raciocínio (extended thinking)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout callout-green" style="margin-top:20px">
+    <strong>Projeto prático recomendado:</strong> construa um agente que recebe perguntas em português, monta o SQL, consulta um banco seu e responde com análise. Você toca em function calling, prompt engineering, contexto e tratamento de erros — tudo de uma vez.
+  </div>
+
+  <p style="margin-top:16px"><strong>Recursos:</strong></p>
+  <div class="pill-row">
+    <span class="pill blue">docs.anthropic.com</span>
+    <span class="pill blue">python.langchain.com</span>
+    <span class="pill">modelcontextprotocol.io</span>
+    <span class="pill">langchain-ai/langgraph</span>
+    <span class="pill">github.com/modelcontextprotocol/servers</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <span>IA Generativa · Guia de estudo</span>
+  <span>Abril 2025 · v1.1</span>
+</footer>
+
+</div>
+
+<script>
+function toggle(head) {
+  const body = head.nextElementSibling;
+  const chev = head.querySelector('.chevron');
+  const isOpen = body.classList.contains('show');
+  body.classList.toggle('show', !isOpen);
+  chev.classList.toggle('open', !isOpen);
+}
+</script>
+</body>
+</html>
